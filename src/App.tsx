@@ -1,4 +1,5 @@
 import { ChangeEvent, DragEvent, useEffect, useMemo, useRef, useState } from 'react';
+import LogoutButton from './components/LogoutButton';
 
 type FormatOption = 'jpg' | 'png';
 type SizeMode = 'preset' | 'width' | 'height' | 'percentage';
@@ -361,6 +362,7 @@ const App = () => {
                 className="hidden"
                 onChange={handleFileInputChange}
               />
+              <LogoutButton />
             </div>
           </div>
 
