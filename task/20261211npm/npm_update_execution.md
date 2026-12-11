@@ -51,3 +51,9 @@ Tailwind 3.4.17 の既存範囲内で Sucrase を 3.35.1 に更新した。Sucra
 NPM-A02 で Windows の指摘を持つ cross-spawn を 7.1.2 にし、重大指摘が0件となったことを確認した。NPM-A04 で Sucrase CLI→glob→foreground-child の旧経路が消え、cross-spawn の全パスがロックから除去された。
 
 両段階の Windows 上の標準 npm スクリプトでクリーン導入・ビルド・dev／preview 起動が成功し、監査の重大指摘は再出現していない。アプリや起動設定の変更、CLI の脆弱性再現は行っていない。
+
+## NPM-M08　brace-expansionの中間解決と旧経路除去を確認
+
+minimatch 配下の brace-expansion を A03 で 2.1.8 に更新し、通常監査の当該指摘が消えた。A04 の Sucrase 選択更新後は入れ子を含めて brace-expansion がインストール対象のロックにない。
+
+この経路は Tailwind content の fast-glob とは別で、実際の CSS 出力は A03 と A04 で同一だった。
