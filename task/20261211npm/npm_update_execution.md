@@ -45,3 +45,9 @@ Tailwind 側の PostCSS 設定ローダー配下の YAML を 2.9.1 に更新し�
 Tailwind 3.4.17 の既存範囲内で Sucrase を 3.35.1 に更新した。Sucrase CLI の glob 経路が消え、glob・minimatch・cross-spawn・brace-expansion が入れ子も含めてロックにないことを検証した。新規は tinyglobby 0.2.17、配下の fdir 6.5.0 と picomatch 4.0.7。Tailwind の設定変換経路と content 用 fast-glob、および Vite 5.4.20 を維持。ロック SHA-256 は C290069EA6A27B5BCABC919BDEF8534D047FE57F5C027D8FD931D555163139E1。
 
 クリーン導入、全ツリー、型検査込みビルド、Windows 上の dev／preview の確認が成功した。CSS／JS は A03 と生バイトのハッシュが一致。監査は Vite と esbuild の既知2件のみ、本番依存は0件。
+
+## NPM-M01　cross-spawnの先行解消と最終除去を確認
+
+NPM-A02 で Windows の指摘を持つ cross-spawn を 7.1.2 にし、重大指摘が0件となったことを確認した。NPM-A04 で Sucrase CLI→glob→foreground-child の旧経路が消え、cross-spawn の全パスがロックから除去された。
+
+両段階の Windows 上の標準 npm スクリプトでクリーン導入・ビルド・dev／preview 起動が成功し、監査の重大指摘は再出現していない。アプリや起動設定の変更、CLI の脆弱性再現は行っていない。
