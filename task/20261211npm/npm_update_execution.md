@@ -135,3 +135,9 @@ Chrome の現行・候補 preview で、初期化失敗から未認証の案内�
 Chrome で現行・候補のログイン画面を360／1100 pxで比較し、文字、パネル、ボタンの色と横あふれの不在を確認した。画像画面のカード列は 360／639／640／1023／1024／1279／1280 pxで 1／1／2／2／3／3／4。通常色、hover 色、focus-visible の 2 px アウトライン、disabled 時の not-allowed、ドラッグ中と解除後のスタイルが現行と一致した。
 
 既定の Browserslist 解決は開発・本番とも30→34項目。一方、メディア条件の空白を正規化した生成 CSS のセレクター142件とプレフィックス、および Vite の build.target／cssTarget（es2020、edge88、firefox78、chrome87、safari14）は変わらなかった。実測はローカルの Chrome を対象とし、別ブラウザーエンジンの保証とはしない。
+
+## NPM-M02　PostCSS更新後のTailwind・Autoprefixer併用を検証
+
+PostCSS 8.5.34 を既存の 8 系宣言範囲内で解決し、Vite、Tailwind 3.4.17 と Autoprefixer 10.4.21 が使う経路で同版を確認した。監査指摘は消失。互換更新時点では CSS の SHA-256 は現行と同一で、Vite 6 の最終成果物も正しい Content-Type で配信された。
+
+NPM-V05 のローカル回帰でログイン・画像画面の代表表示、入力と状態のスタイルに退行がないと確認した。PostCSS／Tailwind 設定やアプリの CSS は変更していない。
