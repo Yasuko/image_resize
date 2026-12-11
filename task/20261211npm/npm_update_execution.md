@@ -189,3 +189,9 @@ Vite 6.4.6 と React プラグイン 4.7.0 の peer 範囲に収まり、Node.js
 Vite の依存として esbuild を 0.25.12 に更新し、ロック全体で旧0.21系がないことを確認した。win32-x64 の実バイナリを解決し、ネイティブでの TSX 変換、dev での実アプリの TSX 読込、縮小された本番ビルドの preview 実行が成功した。
 
 esbuild の直接追加・単独 override、他 OS 用の任意パッケージの強制導入はしていない。通常監査に旧指摘は残っていない。
+
+## NPM-M18　tinyglobby追加後のViteエントリー・依存検出を検証
+
+tinyglobby 0.2.17 は A04 で Sucrase CLI の経路に追加され、A05 で Vite も利用する。ロックと npm ls で両経路を確認した。既存の Vite エントリー、依存最適化、入れ子の TSX モジュールの読込と HMR がローカルで動作した。
+
+Tailwind の fast-glob は既存のまま。未使用の import.meta.glob や Sucrase CLI をアプリの新規試験対象にしていない。
