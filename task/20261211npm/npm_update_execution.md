@@ -33,3 +33,9 @@ NPM-A03 のロックで PostCSS の内部依存 nanoid が 3.3.20 に解決さ�
 NPM-A03 で PostCSS の source-map-js が 1.3.0 に解決され、監査指摘が消えた。既存設定のまま標準ビルドと preview の CSS 配信が成功し、バンドルの CSS は前段階と同じだった。変更後のビルドに新規警告はなかった。
 
 既存の Vite 構成で本番の sourcemap は無効。マップを使う対象環境や新規警告がないため、計画どおり臨時のマップ設定は追加していない。
+
+## NPM-M12　YAML更新後も既存のJavaScript設定を維持
+
+Tailwind 側の PostCSS 設定ローダー配下の YAML を 2.9.1 に更新した。NPM-A03 のロックと通常監査で旧指摘が消え、現行の JavaScript 設定を変えず npm run build が終了0。CSS／JS の生成出力は直前と同一だった。
+
+このアプリは YAML 設定を使用しないため、YAML 入力の新規機能試験や設定変更は追加していない。

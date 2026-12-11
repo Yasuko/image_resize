@@ -61,7 +61,7 @@ npm update は調査後に別の版を解決し得る。保存点ごとのマニ
 - [ ] **NPM-M09**　picomatch 2.3.2 と 4.0.7 の配置を確認。NPM-A04 の tinyglobby 経路と NPM-A05 の Vite 本体経路を区別し、NPM-V02 の検出・監視を確認。
 - [ ] **NPM-M10**　postcss-selector-parser 6.1.6。hover、focus-visible、disabled、レスポンシブ用の代表セレクターが有効。
 - [ ] **NPM-M11**　Rollup 4.70.2。Windows 用依存とビルド出力参照・配信が正常。
-- [ ] **NPM-M12**　YAML 2.9.1。現行の JavaScript 設定のままビルドできる。
+- [x] **NPM-M12**　YAML 2.9.1。現行の JavaScript 設定のままビルドできる。
 - [ ] **NPM-M13**　Sucrase 3.35.1。Tailwind 3.4.17 の設定読込と、fast-glob を使う既存 content の CSS 生成を確認。Sucrase CLI は試験対象外。
 - [ ] **NPM-M14**　glob の入れ子を含む全ロック上の旧パスは除去。fast-glob の維持を確認。
 - [ ] **NPM-M15**　minimatch の入れ子を含む全ロック上の旧パスは除去。監査に残らないことを確認。
