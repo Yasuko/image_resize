@@ -21,3 +21,9 @@ npm update --package-lock-only --ignore-scripts --no-audit --no-fund cross-spawn
 既存の宣言範囲で PostCSS、nanoid、source-map-js、Browserslist 関連、Babel、brace-expansion、picomatch、セレクター解析、Rollup、YAML を選択更新した。ロックの配置パス単位で版差分59件と同版メタデータ差分6件を確認し、付随する Babel 7系・ブラウザーデータ・Rollup のプラットフォーム別依存を含む。直接依存で解決版が変わったのは PostCSS のみで、宣言と本番依存の確定版は維持した。ロックの SHA-256 は 328193253D338B8270179FE3A0F2E4C1B2932D5B9F0327D9B23F6BCEE4356BB9。
 
 直前の保存点と比較し、npm ci／全依存ツリー／型検査を含むビルドがすべて終了0。CSS／JS の SHA-256 は直前と同一で、ブラウザーデータの経年警告は消えた。dev の TSX と preview の生成物は正しい MIME で HTTP 200。通常監査の残存は既知の Vite、esbuild、glob、minimatch の4件のみ。本番依存は0件。各モジュールの残る機能検証は対応する管理番号で記録する。
+
+## NPM-M03　PostCSS配下のnanoid更新を検証
+
+NPM-A03 のロックで PostCSS の内部依存 nanoid が 3.3.20 に解決され、通常監査の対象から消えた。標準ビルドが成功し、CSS は前段階と同じ SHA-256 の成果物を配信した。
+
+画像 ID はアプリ側の crypto.randomUUID または既存フォールバックが生成するため、nanoid の動作と混同しない。複数画像の受け付けは NPM-V04 で独立検証する。
