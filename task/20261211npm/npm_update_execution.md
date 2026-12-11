@@ -183,3 +183,9 @@ NPM-V02 の現行／A03／候補比較で、既存 TSX の変更と新規の入�
 Vite 6.4.6 と React プラグイン 4.7.0 の peer 範囲に収まり、Node.js v24.19.0 は Vite の engines を満たした。既存の ESM 設定と JavaScript の PostCSS 設定を維持し、base /、build.target と cssTarget、esbuild による縮小、sourcemap 無効が現行と同じであることを実測した。
 
 強制再最適化後の dev、Fast Refresh、型検査込み build、同一ビルドの preview を確認した。現行と候補で画像の変換／保存、模擬認証、表示の回帰がなく、Vite の監査指摘はない。実配信の動作はここで判定しない。
+
+## NPM-M17　esbuild更新とWindowsバイナリ・変換を検証
+
+Vite の依存として esbuild を 0.25.12 に更新し、ロック全体で旧0.21系がないことを確認した。win32-x64 の実バイナリを解決し、ネイティブでの TSX 変換、dev での実アプリの TSX 読込、縮小された本番ビルドの preview 実行が成功した。
+
+esbuild の直接追加・単独 override、他 OS 用の任意パッケージの強制導入はしていない。通常監査に旧指摘は残っていない。
