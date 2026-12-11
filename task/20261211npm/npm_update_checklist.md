@@ -55,7 +55,7 @@ npm update は調査後に別の版を解決し得る。保存点ごとのマニ
 - [x] **NPM-M03**　nanoid 3.3.20。PostCSS のロック経路、通常監査、CSS を含む標準ビルドで確認。
 - [x] **NPM-M04**　source-map-js 1.3.0。CSS 読み込みに新規エラーなし。マップを利用する対象環境または新規警告がある場合だけ、一時設定で正常なマップを確認。
 - [x] **NPM-M05**　browserslist 4.29.6。既定クエリーの解決一覧を生成 CSS と照合し、Vite の build.target と分けて記録する。
-- [ ] **NPM-M06**　baseline-browser-mapping 2.11.44。データ差・警告を NPM-M05 の比較と共用する。
+- [x] **NPM-M06**　baseline-browser-mapping 2.11.44。データ差・警告を NPM-M05 の比較と共用する。
 - [ ] **NPM-M07**　@babel/core 7.29.17。現行 React プラグインの JSX 描画と Fast Refresh が動作。
 - [x] **NPM-M08**　brace-expansion は中間 2.1.8、NPM-A04 で除去。minimatch 配下の指摘解消を確認。
 - [ ] **NPM-M09**　picomatch 2.3.2 と 4.0.7 の配置を確認。NPM-A04 の tinyglobby 経路と NPM-A05 の Vite 本体経路を区別し、NPM-V02 の検出・監視を確認。
