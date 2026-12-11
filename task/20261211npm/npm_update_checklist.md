@@ -64,7 +64,7 @@ npm update は調査後に別の版を解決し得る。保存点ごとのマニ
 - [x] **NPM-M12**　YAML 2.9.1。現行の JavaScript 設定のままビルドできる。
 - [x] **NPM-M13**　Sucrase 3.35.1。Tailwind 3.4.17 の設定読込と、fast-glob を使う既存 content の CSS 生成を確認。Sucrase CLI は試験対象外。
 - [x] **NPM-M14**　glob の入れ子を含む全ロック上の旧パスは除去。fast-glob の維持を確認。
-- [ ] **NPM-M15**　minimatch の入れ子を含む全ロック上の旧パスは除去。監査に残らないことを確認。
+- [x] **NPM-M15**　minimatch の入れ子を含む全ロック上の旧パスは除去。監査に残らないことを確認。
 - [ ] **NPM-M16**　Vite 6.4.6。現在の React プラグイン、ESM／PostCSS 設定、base、出力ターゲット、依存最適化、dev／HMR／build／preview を比較。
 - [ ] **NPM-M17**　esbuild 0.25.12。旧版なし。試験機に合うバイナリと、TSX 変換・縮小後の実行を確認。
 - [ ] **NPM-M18**　tinyglobby 0.2.17。Sucrase CLI と Vite の経路を確認し、Vite のエントリー・依存検出を比較。

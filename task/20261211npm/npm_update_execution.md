@@ -69,3 +69,9 @@ glob から tinyglobby への置換は Sucrase CLI 側。アプリが使用し�
 NPM-A04 のロック全パスと npm ls で高指摘対象の glob 10.4.5 が除去され、通常監査からも消えたことを確認した。Tailwind 側の別モジュール fast-glob は同じ確定版のままで、CSS の生成ハッシュにも差はない。
 
 glob のメジャーを overrides で強制したのではなく、呼出し元 Sucrase の範囲内更新で旧依存を外した。
+
+## NPM-M15　minimatchの推移経路と監査指摘の除去を確認
+
+glob 配下に存在した minimatch 9.0.5 は、NPM-A04 で入れ子を含む全ロックから消失した。npm ls の対象経路に残らず、通常監査の残存は Vite と esbuild のみ。
+
+互換性を優先して minimatch のメジャー上書きは行わず、Sucrase の依存経路の除去を使った。
