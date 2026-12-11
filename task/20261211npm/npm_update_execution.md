@@ -27,3 +27,9 @@ npm update --package-lock-only --ignore-scripts --no-audit --no-fund cross-spawn
 NPM-A03 のロックで PostCSS の内部依存 nanoid が 3.3.20 に解決され、通常監査の対象から消えた。標準ビルドが成功し、CSS は前段階と同じ SHA-256 の成果物を配信した。
 
 画像 ID はアプリ側の crypto.randomUUID または既存フォールバックが生成するため、nanoid の動作と混同しない。複数画像の受け付けは NPM-V04 で独立検証する。
+
+## NPM-M04　source-map-js更新後の通常CSS配信を検証
+
+NPM-A03 で PostCSS の source-map-js が 1.3.0 に解決され、監査指摘が消えた。既存設定のまま標準ビルドと preview の CSS 配信が成功し、バンドルの CSS は前段階と同じだった。変更後のビルドに新規警告はなかった。
+
+既存の Vite 構成で本番の sourcemap は無効。マップを使う対象環境や新規警告がないため、計画どおり臨時のマップ設定は追加していない。
