@@ -39,3 +39,9 @@ NPM-A03 で PostCSS の source-map-js が 1.3.0 に解決され、監査指摘�
 Tailwind 側の PostCSS 設定ローダー配下の YAML を 2.9.1 に更新した。NPM-A03 のロックと通常監査で旧指摘が消え、現行の JavaScript 設定を変えず npm run build が終了0。CSS／JS の生成出力は直前と同一だった。
 
 このアプリは YAML 設定を使用しないため、YAML 入力の新規機能試験や設定変更は追加していない。
+
+## NPM-A04　Sucraseの依存経路を置き換えて旧探索依存を除去
+
+Tailwind 3.4.17 の既存範囲内で Sucrase を 3.35.1 に更新した。Sucrase CLI の glob 経路が消え、glob・minimatch・cross-spawn・brace-expansion が入れ子も含めてロックにないことを検証した。新規は tinyglobby 0.2.17、配下の fdir 6.5.0 と picomatch 4.0.7。Tailwind の設定変換経路と content 用 fast-glob、および Vite 5.4.20 を維持。ロック SHA-256 は C290069EA6A27B5BCABC919BDEF8534D047FE57F5C027D8FD931D555163139E1。
+
+クリーン導入、全ツリー、型検査込みビルド、Windows 上の dev／preview の確認が成功した。CSS／JS は A03 と生バイトのハッシュが一致。監査は Vite と esbuild の既知2件のみ、本番依存は0件。
