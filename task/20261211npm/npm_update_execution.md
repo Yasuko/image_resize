@@ -57,3 +57,9 @@ NPM-A02 で Windows の指摘を持つ cross-spawn を 7.1.2 にし、重大指�
 minimatch 配下の brace-expansion を A03 で 2.1.8 に更新し、通常監査の当該指摘が消えた。A04 の Sucrase 選択更新後は入れ子を含めて brace-expansion がインストール対象のロックにない。
 
 この経路は Tailwind content の fast-glob とは別で、実際の CSS 出力は A03 と A04 で同一だった。
+
+## NPM-M13　Sucrase更新後のTailwind設定読み込みを検証
+
+Tailwind 3.4.17 の範囲内で Sucrase 3.35.1 を採用し、Vite 5 のままクリーン導入と ESM の既存 Tailwind／PostCSS 設定を使ったビルドを実行した。A03 と A04 の CSS／JS は SHA-256 同一で、preview の配信も成功した。
+
+glob から tinyglobby への置換は Sucrase CLI 側。アプリが使用しない CLI 自体の機能追加や試験はせず、Tailwind の content 探索の fast-glob も変更しなかった。
