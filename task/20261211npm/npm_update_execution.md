@@ -195,3 +195,9 @@ esbuild の直接追加・単独 override、他 OS 用の任意パッケージ�
 tinyglobby 0.2.17 は A04 で Sucrase CLI の経路に追加され、A05 で Vite も利用する。ロックと npm ls で両経路を確認した。既存の Vite エントリー、依存最適化、入れ子の TSX モジュールの読込と HMR がローカルで動作した。
 
 Tailwind の fast-glob は既存のまま。未使用の import.meta.glob や Sucrase CLI をアプリの新規試験対象にしていない。
+
+## NPM-M19　fdirの配置とWindows上のファイル走査を検証
+
+fdir 6.5.0 は A04 の tinyglobby 配下で解決され、A05 では Vite 本体の経路にも現れる。ロックの両配置と既存ビルドの成功を照合した。
+
+Windows の実行環境で既存の入れ子の src と、試験用に新規作成し import した入れ子 TSX の読込を確認した。未参照ファイルを置くだけの挙動は現行と同条件であり、設定・ディレクトリー構成を変えていない。

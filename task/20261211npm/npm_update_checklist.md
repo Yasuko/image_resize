@@ -68,7 +68,7 @@ npm update は調査後に別の版を解決し得る。保存点ごとのマニ
 - [x] **NPM-M16**　Vite 6.4.6。現在の React プラグイン、ESM／PostCSS 設定、base、出力ターゲット、依存最適化、dev／HMR／build／preview を比較。
 - [x] **NPM-M17**　esbuild 0.25.12。旧版なし。試験機に合うバイナリと、TSX 変換・縮小後の実行を確認。
 - [x] **NPM-M18**　tinyglobby 0.2.17。Sucrase CLI と Vite の経路を確認し、Vite のエントリー・依存検出を比較。
-- [ ] **NPM-M19**　fdir 6.5.0。tinyglobby／Vite の配置と、既存の入れ子の src が開発・ビルドに入ることを確認。
+- [x] **NPM-M19**　fdir 6.5.0。tinyglobby／Vite の配置と、既存の入れ子の src が開発・ビルドに入ることを確認。
 
 ## 回帰試験と完了判定
 
