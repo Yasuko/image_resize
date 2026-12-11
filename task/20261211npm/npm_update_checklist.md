@@ -11,7 +11,7 @@
 ## 適用の準備と実行
 
 - [x] **NPM-A01**　別作業を含まない専用作業ツリーを用意。起点、OS／CPU、Node／npm、レジストリ、NODE_ENV、npm の include／omit、試験ブラウザーを記録。通常／本番依存の現行監査を再取得する。
-- [ ] **NPM-A02**　cross-spawn の先行更新。現行の重大指摘の解消、想定した残存指摘、Windows のクリーン導入・ビルド・起動を確認して保存点を作る。
+- [x] **NPM-A02**　cross-spawn の先行更新。現行の重大指摘の解消、想定した残存指摘、Windows のクリーン導入・ビルド・起動を確認して保存点を作る。
 - [ ] **NPM-A03**　互換範囲内の NPM-M02〜M12 を更新。開発・ビルド・生成 CSS を直前の保存点と比べ、既知残件を記録する。
 - [ ] **NPM-A04**　Sucrase の経路を置換。Vite 5 と Tailwind 3.4.17 を維持し、glob／minimatch／cross-spawn／brace-expansion の除去と既存の設定読込・CSS の生成を比較。
 - [ ] **NPM-A05**　Vite 6.4 系の保守状況と候補パッチを再確認。Vite の指定だけを変更し、React プラグインの peer 範囲と実際のビルド環境の Node 要件、esbuild 0.21 系の不在、解決後の両監査を確認する。

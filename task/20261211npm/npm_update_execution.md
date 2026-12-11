@@ -9,3 +9,9 @@
 main の 57d0e66 から work/npm-update-20261211 を独立した Git 作業ツリーとして作成した。Windows 11 Pro 10.0.26300 x64、Node.js v24.19.0 x64、npm 10.2.5、npm 公開レジストリを使用した。NODE_ENV は未指定、npm の include／omit の既定は空。試験対象は Chrome 158.0.8127.109 と Edge 158.0.4370.61。既存の未追跡ファイルは元の作業ツリーに残し、対象外とした。
 
 起点の package-lock.json SHA-256 は 2DF24E7E8FD817B8E6AA82AD3C7527A58EDD15495B28945DA364CF6295E2E8E2。npm ci --include=dev、npm ls --include=dev --all、npm run build はすべて終了0で、導入前後のロックは同じ。通常監査は終了1で重大1、高10、中4、低1の16件。本番依存監査は終了0で0件。Windows のループバックで dev の HTML、Vite クライアント、TSX と、preview の生成 HTML／JS／CSS を HTTP 200 と正しい MIME で確認した。ブラウザーデータの経年警告は更新前から存在する。
+
+## NPM-A02　cross-spawnを先行更新してWindowsの重大指摘を解消
+
+npm update --package-lock-only --ignore-scripts --no-audit --no-fund cross-spawn を適用した。ロックの版差分は 7.0.6 から 7.1.2 への1ノードだけで、package.json・他の直接依存・本番依存の確定版は変更していない。新ロックの SHA-256 は 30E6F586EB90D7C13204E3D256CAED35DD81AD43896F5846E4746BCBC74ACB99。
+
+新ロックで npm ci、全体の npm ls、型検査込みビルドと dev／preview の HTTP スモークが成功した。生成 CSS／JS の SHA-256 は更新前と一致。通常監査は既知15件のみで重大は0件、本番依存は0件。中間保存点からは配信せず、残る指摘の対応へ進む。cross-spawn の除去自体は NPM-A04／NPM-M01 で追跡する。
