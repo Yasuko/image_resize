@@ -15,3 +15,9 @@ main の 57d0e66 から work/npm-update-20261211 を独立した Git 作業ツ�
 npm update --package-lock-only --ignore-scripts --no-audit --no-fund cross-spawn を適用した。ロックの版差分は 7.0.6 から 7.1.2 への1ノードだけで、package.json・他の直接依存・本番依存の確定版は変更していない。新ロックの SHA-256 は 30E6F586EB90D7C13204E3D256CAED35DD81AD43896F5846E4746BCBC74ACB99。
 
 新ロックで npm ci、全体の npm ls、型検査込みビルドと dev／preview の HTTP スモークが成功した。生成 CSS／JS の SHA-256 は更新前と一致。通常監査は既知15件のみで重大は0件、本番依存は0件。中間保存点からは配信せず、残る指摘の対応へ進む。cross-spawn の除去自体は NPM-A04／NPM-M01 で追跡する。
+
+## NPM-A03　互換範囲内でCSS・変換・バンドル依存を選択更新
+
+既存の宣言範囲で PostCSS、nanoid、source-map-js、Browserslist 関連、Babel、brace-expansion、picomatch、セレクター解析、Rollup、YAML を選択更新した。ロックの配置パス単位で版差分59件と同版メタデータ差分6件を確認し、付随する Babel 7系・ブラウザーデータ・Rollup のプラットフォーム別依存を含む。直接依存で解決版が変わったのは PostCSS のみで、宣言と本番依存の確定版は維持した。ロックの SHA-256 は 328193253D338B8270179FE3A0F2E4C1B2932D5B9F0327D9B23F6BCEE4356BB9。
+
+直前の保存点と比較し、npm ci／全依存ツリー／型検査を含むビルドがすべて終了0。CSS／JS の SHA-256 は直前と同一で、ブラウザーデータの経年警告は消えた。dev の TSX と preview の生成物は正しい MIME で HTTP 200。通常監査の残存は既知の Vite、esbuild、glob、minimatch の4件のみ。本番依存は0件。各モジュールの残る機能検証は対応する管理番号で記録する。
