@@ -177,3 +177,9 @@ Chrome の A03（Vite 5）と最終版（Vite 6）で TSX 描画と変更反映�
 Tailwind 側の picomatch は 2.3.2。A04 は tinyglobby で 4.0.7 を導入し、A05 で Vite 自身の経路も 4.0.7 を使用する。入れ子のロック配置を確認し、2系を4系に強制統一しなかった。
 
 NPM-V02 の現行／A03／候補比較で、既存 TSX の変更と新規の入れ子 TSX の読み込み、CSS 再生成が同じ条件で作動した。通常監査に指摘は残っていない。
+
+## NPM-M16　Vite 6の既存設定・依存最適化と画面回帰を確認
+
+Vite 6.4.6 と React プラグイン 4.7.0 の peer 範囲に収まり、Node.js v24.19.0 は Vite の engines を満たした。既存の ESM 設定と JavaScript の PostCSS 設定を維持し、base /、build.target と cssTarget、esbuild による縮小、sourcemap 無効が現行と同じであることを実測した。
+
+強制再最適化後の dev、Fast Refresh、型検査込み build、同一ビルドの preview を確認した。現行と候補で画像の変換／保存、模擬認証、表示の回帰がなく、Vite の監査指摘はない。実配信の動作はここで判定しない。
