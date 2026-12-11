@@ -76,7 +76,7 @@ npm outdated では現行 Vite の宣言範囲内の候補が 5.4.21、最新タ
 ## 5. 検証範囲と残件
 
 - 主手順は現環境の Windows／PowerShell、ローカル dev と preview、利用可能なブラウザーを上限とする。npm test スクリプトは存在しない。型チェックは npm run build に含まれる tsc を使用する。
-- Chrome 158.0.8127.109 と Edge 158.0.4370.61 で、現行・最終候補それぞれの dev と preview の合計4経路がスモークに合格した。既存コードと実際の Keycloak JS を変更せず、認証先への応答だけをローカルで模擬した。ログイン案内、PKCE S256 による画面遷移、認証後表示、ログアウトを確認し、プレビューでは模擬トークン更新も確認した。実アカウントや外部認証先への通信は使用していない。[Keycloak JS 公式ガイド](https://www.keycloak.org/securing-apps/javascript-adapter)
+- Chrome 158.0.8127.109 と Edge 158.0.4370.61 で、現行・最終候補それぞれの dev と preview の合計4経路がスモークに合格した。既存コードと Keycloak JS を変更せず、認証先への応答だけをローカルで模擬した。ログイン案内、PKCE S256、画像画面、ログアウト、preview の模擬更新成功を確認。レビュー時に Chrome の両 preview で初期化失敗、模擬セッションでの再読込、更新失敗後の再認証も追加確認した。模擬条件は NPM-V06 に記載。実アカウントや外部認証先への通信は使用していない。[Keycloak JS 公式ガイド](https://www.keycloak.org/securing-apps/javascript-adapter)
 - 320×200 の透明 PNG を入力。初期プリセットは JPG 1920×1080、横幅160は PNG 160×100、縦幅50は PNG 80×50、33%は PNG 106×66。ダウンロード名・実形式・復号後寸法・PNG の透過を比較し、無効値0、複数画像のドロップ、非画像の無視、破損画像の表示、成功分のみの一括ダウンロード、狭幅表示も確認した。
 - Chrome の dev では、両版で TSX・Tailwind クラス・CSS が再読込なしで反映され、フォーム状態が維持された。追加の再現試験では Vite の既定 build.target／cssTarget は両版で同じだったが、Browserslist の解決一覧は変化した。これは Vite の設定変更や古い実ブラウザーの動作保証を意味しない。既存の CSS セレクターとプレフィックスの比較、試験対象環境での動作を分けて判定する。
 - NPM-V08 の未確認事項は、実 Keycloak の正確な戻り先／Web Origins／TLS、既存 SSO・セッション Cookie による分岐、実トークン更新と失敗時、実配信のルートまたはサブパス、およびサポート対象とされる OS・ブラウザーでの動作。未確認時は現行の実装・設定を維持し、本番反映を保留する。Chrome と Edge はともに Chromium 系であり、別ブラウザーエンジンの代用にしない。サポート範囲が不明なら実際の要件を確認し、新たなサポート範囲は定めない。[Keycloak のブラウザー制約](https://www.keycloak.org/securing-apps/javascript-adapter#_modern_browsers)
