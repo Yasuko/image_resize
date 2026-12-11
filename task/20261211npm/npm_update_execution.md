@@ -63,3 +63,9 @@ minimatch 配下の brace-expansion を A03 で 2.1.8 に更新し、通常監�
 Tailwind 3.4.17 の範囲内で Sucrase 3.35.1 を採用し、Vite 5 のままクリーン導入と ESM の既存 Tailwind／PostCSS 設定を使ったビルドを実行した。A03 と A04 の CSS／JS は SHA-256 同一で、preview の配信も成功した。
 
 glob から tinyglobby への置換は Sucrase CLI 側。アプリが使用しない CLI 自体の機能追加や試験はせず、Tailwind の content 探索の fast-glob も変更しなかった。
+
+## NPM-M14　globの旧依存だけを除去したことを確認
+
+NPM-A04 のロック全パスと npm ls で高指摘対象の glob 10.4.5 が除去され、通常監査からも消えたことを確認した。Tailwind 側の別モジュール fast-glob は同じ確定版のままで、CSS の生成ハッシュにも差はない。
+
+glob のメジャーを overrides で強制したのではなく、呼出し元 Sucrase の範囲内更新で旧依存を外した。
