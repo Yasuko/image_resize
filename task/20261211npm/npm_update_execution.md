@@ -105,3 +105,9 @@ Browserslist 4.29.6 の既定クエリーを開発と本番モードで別に評
 baseline-browser-mapping 2.11.44 を Browserslist から解決し、通常監査の当該指摘がなくなった。現行のビルドに存在したデータ経年警告は A03 以降に出ていない。
 
 NPM-M05 のブラウザーデータと CSS の独立比較を共用した。この間にブラウザーデータの解決リストは変化したが、Vite の出力ターゲットは維持されている。
+
+## NPM-M11　Rollup更新とWindows用ネイティブ依存を検証
+
+NPM-A03 で Rollup 4.70.2 を4系のまま解決し、実機の win32-x64-msvc のネイティブモジュールの解決と npm run build の成功を確認した。A03 の Vite 5 と最終の Vite 6 の両ビルドで 4.70.2 を使用した。
+
+preview の生成 HTML、参照 CSS／JS と実際の応答バイトが一致し、通常監査に Rollup の指摘は残っていない。他の OS 用の任意依存を Windows に強制導入していない。
