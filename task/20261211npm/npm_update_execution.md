@@ -93,3 +93,9 @@ Vite の [リリース方針](https://vite.dev/releases) と npm レジストリ
 最終ロック 87A2F1A36E83F6CC632993ADBA756B051F5793CE15F8E549125FD99EA82C34DC で npm audit --include=dev --audit-level=low --json と npm audit --omit=dev --audit-level=low --json を実行し、両方で有効な JSON、終了0、指摘0件を確認した。通常監査は16→15→4→2→0と既知対象が減り、新規報告はない。
 
 ロックの入れ子も含めて glob、minimatch、cross-spawn、brace-expansion と esbuild 0.21 系が残っていないことを照合した。実行時依存の配置と確定版を維持し、直接依存の宣言は Vite のみ変更。直接依存で解決版を変更したのは計画の Vite と PostCSS のみ。npm ci 前後のロックも同じだった。
+
+## NPM-M05　Browserslistの解決差と生成CSSの互換性を分離して確認
+
+Browserslist 4.29.6 の既定クエリーを開発と本番モードで別に評価した。両モードとも現行30→候補34項目で、候補側27項目と現行側23項目が相互に差分となった。A03、A04、A05 で同じリストを得た。
+
+生成 CSS の既存セレクター142件とプレフィックスをメディア条件の空白を正規化して比較し、追加・消失がないことを確認した。Vite の実効 build.target／cssTarget は別に比較して同一。解決一覧の変化を未試験ブラウザーの動作保証とはしない。
