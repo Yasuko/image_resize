@@ -87,3 +87,9 @@ Vite の [リリース方針](https://vite.dev/releases) と npm レジストリ
 起点と最終ロックを別の一時コピーに取り出し、既存の dist/index.html を流用せずクリーン導入から型検査込みビルドを実行した。両版とも成功し、preview の HTML が同じ生成回の JS／CSS を参照し、HTTP 200 と正しい Content-Type で応答の実バイトが生成ファイルに一致した。
 
 非圧縮で CSS は 11,177→11,171 バイト、JS は 186,945→188,212 バイト。Vite 更新で生成物名・サイズが変わることを記録し。A03 以降、旧ブラウザーデータ警告は出ていない。Git で追跡済みの dist/index.html は更新せず、実配信は NPM-V08 と分離した。
+
+## NPM-V07　最終ロックの監査・配置・直接依存を照合
+
+最終ロック 87A2F1A36E83F6CC632993ADBA756B051F5793CE15F8E549125FD99EA82C34DC で npm audit --include=dev --audit-level=low --json と npm audit --omit=dev --audit-level=low --json を実行し、両方で有効な JSON、終了0、指摘0件を確認した。通常監査は16→15→4→2→0と既知対象が減り、新規報告はない。
+
+ロックの入れ子も含めて glob、minimatch、cross-spawn、brace-expansion と esbuild 0.21 系が残っていないことを照合した。実行時依存の配置と確定版を維持し、直接依存の宣言は Vite のみ変更。直接依存で解決版を変更したのは計画の Vite と PostCSS のみ。npm ci 前後のロックも同じだった。
